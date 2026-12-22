@@ -10,16 +10,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EditorConfigFiles Remove="C:\Users\Toky\Projects\Perso\first-ddd-project-expense-management\src\ExpenseManagement.Api\.editorconfig" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <None Include="C:\Users\Toky\Projects\Perso\first-ddd-project-expense-management\src\ExpenseManagement.Api\.editorconfig" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\ExpenseManagement.Contracts\ExpenseManagement.Contracts.csproj" />
     <ProjectReference Include="..\ExpenseManagement.Infrastructure\ExpenseManagement.Infrastructure.csproj" />
+    <ProjectReference Include="..\ExpenseManagement.ServiceDefaults\ExpenseManagement.ServiceDefaults.csproj" />
     <ProjectReference Include="..\ExpenseManagement.UseCases\ExpenseManagement.UseCases.csproj" />
   </ItemGroup>
 

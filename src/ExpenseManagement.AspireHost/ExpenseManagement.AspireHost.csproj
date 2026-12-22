@@ -17,7 +17,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ExpenseManagement.Api\ExpenseManagement.Api.csproj" />
-    <ProjectReference Include="..\ExpenseManagement.Web\ExpenseManagement.Web.csproj" />
   </ItemGroup>
   <ItemGroup>
     <!-- The IsAspireProjectResource attribute tells .NET Aspire to treat this 
