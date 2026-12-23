@@ -5,5 +5,9 @@
     <TargetFramework>net9.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- The Contributor aggregate is retained only as deprecated template reference code
+         (marked [Obsolete]). Allow the solution to keep referencing it without the
+         obsolete-usage warnings failing the TreatWarningsAsErrors build. -->
+    <NoWarn>$(NoWarn);CS0612;CS0618</NoWarn>
   </PropertyGroup>
 </Project>

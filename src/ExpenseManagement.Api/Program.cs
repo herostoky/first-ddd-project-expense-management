@@ -13,12 +13,20 @@ var logger = Log.Logger = new LoggerConfiguration()
 var appLogger = new SerilogLoggerFactory(logger)
     .CreateLogger<Program>();
 
+// .NET Aspire service defaults (OpenTelemetry, health checks, service discovery, resilience)
+builder.AddServiceDefaults();
+
 builder.Services.AddServiceConfigurations(builder, appLogger);
 
 var app = builder.Build();
+
+app.MapDefaultEndpoints();
 
 app.Configure();
 
 app.Run();
 
 // TODO: update editors config : 1. Var only if type is explicit, 2. error when no method summary in every project
+
+// Make the implicit Program class public so functional tests can reference the Api host.
+public partial class Program;

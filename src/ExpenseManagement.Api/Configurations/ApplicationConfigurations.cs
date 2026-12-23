@@ -12,7 +12,7 @@ public static class ApplicationConfigurations
     // Add API Docs
     if (application.Environment.IsDevelopment())
     {
-      const string apiName = "WeatherForecast API V1";
+      const string apiName = "Expense Management API V1";
       application.MapOpenApi(); // /openapi/v1.json
       application.UseSwaggerUI(options => options.SwaggerEndpoint(
         url: "/openapi/v1.json",

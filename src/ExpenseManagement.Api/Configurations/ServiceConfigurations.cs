@@ -17,8 +17,15 @@ public static class ServiceConfigurations
     services.AddMediatrConfigurations();
     // Infrastructure
     services.AddInfrastructureServices(builder.Configuration, logger);
-    // Required services
-    services.AddScoped<IEmailSender, MimeKitEmailSender>();
+    // Email sender: avoid sending real emails outside Production.
+    if (builder.Environment.IsDevelopment())
+    {
+      services.AddScoped<IEmailSender, FakeEmailSender>();
+    }
+    else
+    {
+      services.AddScoped<IEmailSender, MimeKitEmailSender>();
+    }
 
     return services;
   }
