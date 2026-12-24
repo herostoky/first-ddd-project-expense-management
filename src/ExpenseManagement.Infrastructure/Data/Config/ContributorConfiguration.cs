@@ -2,6 +2,8 @@
 
 namespace ExpenseManagement.Infrastructure.Data.Config;
 
+// DEPRECATED — reference-only template scaffolding (see the Contributor aggregate).
+[Obsolete("Reference-only template scaffolding; not part of the expense domain. Do not build on it.")]
 public class ContributorConfiguration : IEntityTypeConfiguration<Contributor>
 {
   public void Configure(EntityTypeBuilder<Contributor> builder)

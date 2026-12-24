@@ -6,6 +6,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options,
 {
   private readonly IDomainEventDispatcher? _dispatcher = dispatcher;
 
+  // Deprecated, reference-only template entity (see Contributor). The expense-domain
+  // aggregates (User/Wallet/Expense/Income) are not yet mapped — that is a documented follow-up.
   public DbSet<Contributor> Contributors => Set<Contributor>();
 
   protected override void OnModelCreating(ModelBuilder modelBuilder)

@@ -2,6 +2,8 @@
 
 namespace ExpenseManagement.Infrastructure.Data;
 
+// NOTE: This seeds the deprecated, reference-only Contributor aggregate (see Contributor).
+// Repoint it at the expense domain (User/Wallet/...) once those entities are mapped.
 public static class SeedData
 {
   public static readonly Contributor Contributor1 = new("Ardalis");
