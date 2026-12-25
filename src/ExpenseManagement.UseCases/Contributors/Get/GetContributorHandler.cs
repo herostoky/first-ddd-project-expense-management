@@ -9,7 +9,7 @@ namespace ExpenseManagement.UseCases.Contributors.Get;
 // DEPRECATED — reference-only template scaffolding (see the Contributor aggregate).
 [Obsolete("Reference-only template scaffolding; not part of the expense domain. Do not build on it.")]
 public class GetContributorHandler(IReadRepository<Contributor> _repository)
-  : IQueryHandler<GetContributorQuery, Result<ContributorDTO>>
+  : MediatR.IRequestHandler<GetContributorQuery, Result<ContributorDTO>>
 {
   public async Task<Result<ContributorDTO>> Handle(GetContributorQuery request, CancellationToken cancellationToken)
   {

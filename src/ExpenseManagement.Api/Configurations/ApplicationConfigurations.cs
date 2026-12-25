@@ -17,12 +17,13 @@ public static class ApplicationConfigurations
       application.UseSwaggerUI(options => options.SwaggerEndpoint(
         url: "/openapi/v1.json",
         name: apiName)); // /swagger/index.html
+      // NOTE: Scalar 3.x maps several script endpoints, so do NOT chain .WithName(...) here —
+      // it would assign a duplicate endpoint name and break routing for every request.
       application.MapScalarApiReference(options =>
           options
             .WithTitle(apiName)
             .WithTheme(ScalarTheme.Saturn)
-            .WithDefaultHttpClient(ScalarTarget.JavaScript, ScalarClient.HttpClient))
-        .WithName(apiName); // /scalar/v1
+            .WithDefaultHttpClient(ScalarTarget.JavaScript, ScalarClient.HttpClient)); // /scalar/v1
     }
 
     // Use Https Redirection

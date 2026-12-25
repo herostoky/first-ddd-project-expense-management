@@ -5,7 +5,7 @@ namespace ExpenseManagement.UseCases.Contributors.Create;
 // DEPRECATED — reference-only template scaffolding (see the Contributor aggregate).
 [Obsolete("Reference-only template scaffolding; not part of the expense domain. Do not build on it.")]
 public class CreateContributorHandler(IRepository<Contributor> _repository)
-  : ICommandHandler<CreateContributorCommand, Result<int>>
+  : MediatR.IRequestHandler<CreateContributorCommand, Result<int>>
 {
   public async Task<Result<int>> Handle(CreateContributorCommand request,
     CancellationToken cancellationToken)

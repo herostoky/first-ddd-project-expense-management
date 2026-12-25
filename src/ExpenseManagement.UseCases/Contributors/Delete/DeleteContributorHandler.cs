@@ -5,7 +5,7 @@ namespace ExpenseManagement.UseCases.Contributors.Delete;
 // DEPRECATED — reference-only template scaffolding (see the Contributor aggregate).
 [Obsolete("Reference-only template scaffolding; not part of the expense domain. Do not build on it.")]
 public class DeleteContributorHandler(IDeleteContributorService _deleteContributorService)
-  : ICommandHandler<DeleteContributorCommand, Result>
+  : MediatR.IRequestHandler<DeleteContributorCommand, Result>
 {
   public async Task<Result> Handle(DeleteContributorCommand request, CancellationToken cancellationToken) =>
     // This Approach: Keep Domain Events in the Domain Model / Core project; this becomes a pass-through

@@ -9,6 +9,9 @@
     <Nullable>enable</Nullable>
     <IsAspireHost>true</IsAspireHost>
     <UserSecretsId>c540eeb6-e06b-4456-a539-be58dd8b88c7</UserSecretsId>
+    <!-- ASPIRE012 advises migrating off Aspire.AppHost.Sdk to the new Microsoft.NET.Sdk + explicit
+         package model. That staged migration is out of scope here; the SDK still builds and runs. -->
+    <NoWarn>$(NoWarn);ASPIRE012</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
