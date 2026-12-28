@@ -20,6 +20,11 @@ Catalogue of the expense manager's features, each tagged by implementation statu
 - 🟡 **Log income**: an `Income` value object exists (amount, date, description) but there is **no `User.LogIncome`** method wiring it to the aggregate.
 - 🟡 **Income Types (`Salary`, `Other`)**: `IncomeType` aggregate exists with default names; not persisted or seeded yet.
 
+## Transfers and loans
+
+- 🟡 **Transfer between wallets** (optional fee): `Transfer` aggregate exists (domain only); not persisted or exposed.
+- 🟡 **Loan** (`Borrowed` / `Lent`) with repayments: `Loan` + `Repayment` aggregate exists, outstanding and settled computed (domain only); not persisted or exposed.
+
 ## Users & authentication
 
 - 🟡 **Sign up**: `POST /api/User/signup` exists but is a stub (`Ok()` after a delay); no user is created.
