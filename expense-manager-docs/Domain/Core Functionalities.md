@@ -13,12 +13,12 @@ Catalogue of the expense manager's features, each tagged by implementation statu
 
 - ✅ **Log an expense**: creates a validated `Expense` (amount > 0, 2 decimals) against a wallet. _Domain only_ (`User.LogExpense` → `Expense.CreateExpense`).
 - ⛔ **Expense date / description**: `Expense` has no date or description yet (the fields are commented out).
-- ⛔ **Expense Types (`Food`, `Shopping`, `Other`)**: not modelled.
+- 🟡 **Expense Types (`Food`, `Shopping`, `Other`)**: `ExpenseType` aggregate exists with default names; not persisted or seeded yet.
 
 ## Income
 
 - 🟡 **Log income**: an `Income` value object exists (amount, date, description) but there is **no `User.LogIncome`** method wiring it to the aggregate.
-- ⛔ **Income Types (`Salary`, `Other`)**: not modelled.
+- 🟡 **Income Types (`Salary`, `Other`)**: `IncomeType` aggregate exists with default names; not persisted or seeded yet.
 
 ## Users & authentication
 

@@ -36,15 +36,15 @@ public class User : IAggregateRoot
     _wallets.Add(wallet);
   }
 
-  public void LogExpense(Money amount, Guid walletId)
+  public void LogExpense(Money amount, Guid walletId, Guid expenseTypeId)
   {
     var expense = Expense.CreateExpense(
         id: null,
         userId: _id,
-        amount: amount,
-        walletId: walletId);
+        walletId: walletId,
+        expenseTypeId: expenseTypeId,
+        amount: amount);
 
-    // Log expense here
     _expenseIds.Add(expense.Id);
   }
 }
