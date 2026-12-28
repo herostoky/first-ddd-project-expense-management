@@ -14,6 +14,7 @@ Obsidian vault for the `first-ddd-project-expense-management` solution: a **pers
 - [[Domain Model]]: aggregates, entities, and value objects (Mermaid schema).
 - [[Domain Invariants]]: the rules the domain must always uphold.
 - [[Core Functionalities]]: catalogue of features with implementation status.
+- [[Model Review]]: DDD / Clean Architecture review findings and enhancement backlog.
 
 ### Architecture
 
