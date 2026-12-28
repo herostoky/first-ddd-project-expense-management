@@ -1,6 +1,7 @@
 # Domain Invariants
 
-Rules the domain must always uphold. Reconciled from `docs/domain_invariants/v1.0.0.txt` against the current code and the **personal-finance** scope (see [[Ubiquitous Language]]). Each rule is tagged with whether it is **enforced in code today**.
+Rules the domain must always uphold. Reconciled from `docs/domain_invariants/v1.0.0.txt` against the current code and the **personal-finance** scope (see [[Ubiquitous Language]]). Each rule is tagged
+with whether it is **enforced in code today**.
 
 ## In force (personal scope)
 
@@ -21,7 +22,7 @@ Rules the domain must always uphold. Reconciled from `docs/domain_invariants/v1.
 ## Intended but not yet enforced
 
 - **Valid expense date**: an expense date cannot be in the future. ⛔ _Not modelled_ (`Expense` has no date field yet; `Income` does).
-- **No duplicate expense**: same category + amount should not be logged twice on the same date for the same user. ⛔ _Not modelled_.
+- **No duplicate expense**: same expense type + amount should not be logged twice on the same date for the same user. ⛔ _Not modelled_.
 
 ## Out of scope, corporate variant (future)
 
@@ -31,5 +32,5 @@ These come from the original invariants doc but describe a **corporate** expense
 - **Approval**: expenses above a threshold require manager approval.
 - **Reimbursement**: only certain categories are reimbursable; per-category reimbursement limits.
 
-> [!warning] Known model inconsistency
-> `Expense.Amount` is currently a `double` while `Income.Amount` is a `decimal`. Money should be `decimal` everywhere; unifying this is a documented follow-up (see [[Core Functionalities]]).
+> [!note] Money type
+> All monetary amounts are `decimal` (both `Expense` and `Income`), honouring the amount-precision invariant above.

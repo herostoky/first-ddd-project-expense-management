@@ -4,16 +4,16 @@
     "type": "split",
     "children": [
       {
-        "id": "c7d7f5cea1089501",
+        "id": "fb1da3d31b983356",
         "type": "tabs",
         "children": [
           {
-            "id": "e0818c00d8c06161",
+            "id": "28d437458d57dce8",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Setup/Scaffolding Commands.md",
+                "file": "Domain/Ubiquitous Language.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Scaffolding Commands"
+              "title": "Ubiquitous Language"
             }
           }
         ]
@@ -188,14 +188,16 @@
       "bases:Create new base": false
     }
   },
-  "active": "e0818c00d8c06161",
+  "active": "28d437458d57dce8",
   "lastOpenFiles": [
+    "Domain/Core Functionalities.md.tmp.41772.85334539a501",
+    "Domain/Domain Invariants.md.tmp.41772.af7df8a7a347",
+    "Setup/Scaffolding Commands.md",
     "Domain/Ubiquitous Language.md",
     "Architecture/Decisions.md",
     "Architecture/Project Structure.md",
     "Domain/Core Functionalities.md",
     "Domain/Domain Invariants.md",
-    "Setup/Scaffolding Commands.md",
     "Home.md",
     "TEST.md"
   ]

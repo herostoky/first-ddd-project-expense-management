@@ -6,6 +6,10 @@ and this project aims to follow [Semantic Versioning](https://semver.org/spec/v2
 
 ## [Unreleased]
 
+### Changed
+
+- `Expense` amount is now `decimal` (was `double`), matching `Income` and the amount-precision invariant.
+
 ## [0.1.0] - 2026-12-26
 
 ### Added

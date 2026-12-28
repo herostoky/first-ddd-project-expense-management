@@ -33,7 +33,6 @@ Catalogue of the expense manager's features, each tagged by implementation statu
 ## Documented follow-ups (not done in the cleanup pass)
 
 1. Map `User` (and owned `Wallet`/`Expense`/`Income`) in `AppDbContext` so sign-in and logging can actually persist.
-2. Change `Expense.Amount` from `double` to `decimal` to match `Income` and the money precision invariant (see [[Domain Invariants]]).
-3. Give `Wallet` a name and seed the default wallets / expense types / income types.
-4. Implement `User.LogIncome` and complete the sign-up / sign-in handlers.
-5. Add real HTTP endpoints + functional tests for wallet/expense/income once persisted.
+2. Give `Wallet` a name and seed the default wallets, expense types and income types.
+3. Implement `User.LogIncome` and complete the sign-up / sign-in handlers.
+4. Add real HTTP endpoints + functional tests for wallet/expense/income once persisted.
