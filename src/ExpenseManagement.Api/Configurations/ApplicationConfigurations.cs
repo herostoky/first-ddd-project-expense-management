@@ -17,7 +17,7 @@ public static class ApplicationConfigurations
       application.UseSwaggerUI(options => options.SwaggerEndpoint(
         url: "/openapi/v1.json",
         name: apiName)); // /swagger/index.html
-      // NOTE: Scalar 3.x maps several script endpoints, so do NOT chain .WithName(...) here —
+      // NOTE: Scalar 3.x maps several script endpoints, so do NOT chain .WithName(...) here
       // it would assign a duplicate endpoint name and break routing for every request.
       application.MapScalarApiReference(options =>
           options

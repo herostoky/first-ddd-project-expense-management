@@ -1,6 +1,6 @@
 ﻿namespace ExpenseManagement.Core.ContributorAggregate;
 
-// DEPRECATED — reference only.
+// DEPRECATED - reference only.
 // The Contributor aggregate comes from the Ardalis Clean Architecture template and is NOT
 // part of the expense domain. It is kept as a working end-to-end example (aggregate, spec,
 // domain event, EF config, CRUD use cases, tests) to mirror when building the real features.

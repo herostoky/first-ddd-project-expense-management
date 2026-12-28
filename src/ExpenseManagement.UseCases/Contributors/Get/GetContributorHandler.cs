@@ -6,7 +6,7 @@ namespace ExpenseManagement.UseCases.Contributors.Get;
 /// <summary>
 /// Queries don't necessarily need to use repository methods, but they can if it's convenient
 /// </summary>
-// DEPRECATED — reference-only template scaffolding (see the Contributor aggregate).
+// DEPRECATED - reference-only template scaffolding (see the Contributor aggregate).
 [Obsolete("Reference-only template scaffolding; not part of the expense domain. Do not build on it.")]
 public class GetContributorHandler(IReadRepository<Contributor> _repository)
   : MediatR.IRequestHandler<GetContributorQuery, Result<ContributorDTO>>

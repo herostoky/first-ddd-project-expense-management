@@ -12,7 +12,7 @@ namespace ExpenseManagement.Core.Services;
 /// <param name="_repository"></param>
 /// <param name="_mediator"></param>
 /// <param name="_logger"></param>
-// DEPRECATED — reference-only template scaffolding (see Contributor).
+// DEPRECATED - reference-only template scaffolding (see Contributor).
 [Obsolete("Reference-only template scaffolding; not part of the expense domain. Do not build on it.")]
 public class DeleteContributorService(IRepository<Contributor> _repository,
   IMediator _mediator,

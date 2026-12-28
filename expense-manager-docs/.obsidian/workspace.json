@@ -11,10 +11,17 @@
             "id": "e0818c00d8c06161",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "Setup/Scaffolding Commands.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
               "icon": "lucide-file",
-              "title": "New tab"
+              "title": "Scaffolding Commands"
             }
           }
         ]
@@ -183,6 +190,13 @@
   },
   "active": "e0818c00d8c06161",
   "lastOpenFiles": [
+    "Domain/Ubiquitous Language.md",
+    "Architecture/Decisions.md",
+    "Architecture/Project Structure.md",
+    "Domain/Core Functionalities.md",
+    "Domain/Domain Invariants.md",
+    "Setup/Scaffolding Commands.md",
+    "Home.md",
     "TEST.md"
   ]
 }

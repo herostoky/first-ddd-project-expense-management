@@ -3,7 +3,7 @@ using ExpenseManagement.UseCases.Contributors.List;
 
 namespace ExpenseManagement.Infrastructure.Data.Queries;
 
-// DEPRECATED — reference-only template scaffolding (see the Contributor aggregate).
+// DEPRECATED - reference-only template scaffolding (see the Contributor aggregate).
 [Obsolete("Reference-only template scaffolding; not part of the expense domain. Do not build on it.")]
 public class FakeListContributorsQueryService : IListContributorsQueryService
 {

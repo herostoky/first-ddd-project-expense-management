@@ -26,5 +26,5 @@ The solution (`ExpenseManagement.slnx`) after the cleanup pass. Clean Architectu
 
 ## Notable removals
 
-- **`Web`** (FastEndpoints) — the template's second HTTP stack; removed in favour of the controller-based **Api**. See [[Decisions]].
+- **`Web`** (FastEndpoints) the template's second HTTP stack; removed in favour of the controller-based **Api**. See [[Decisions]].
 - Dead `ToDoItem` unit tests, a stray `SQLite` package, committed `database.sqlite` / `log*.txt`, and the vendored copy of the Ardalis template under `docs/`.
