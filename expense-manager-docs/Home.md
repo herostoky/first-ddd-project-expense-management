@@ -3,13 +3,15 @@
 Obsidian vault for the `first-ddd-project-expense-management` solution: a **personal expense manager** built as a first Domain-Driven Design project on top of the Ardalis Clean Architecture template.
 
 > [!note] Status
-> Early/learning stage. The expense domain (`User`, `Wallet`, `Expense`, `Income`) is modelled in code but **not yet persisted or exposed via HTTP**, see [[Core Functionalities]] for what is Implemented / WIP / Planned.
+> Early/learning stage. The full expense domain (wallets, expenses, income, types, transfers, loans) is **modelled and unit-tested**.
+> Persistence and HTTP endpoints are added **per feature** as they are built, so nothing is saved yet. See [[Core Functionalities]] for the feature list and status.
 
 ## Map of content
 
 ### Domain
 
 - [[Ubiquitous Language]]: the shared vocabulary, synonyms, and scope variants.
+- [[Domain Model]]: aggregates, entities, and value objects (Mermaid schema).
 - [[Domain Invariants]]: the rules the domain must always uphold.
 - [[Core Functionalities]]: catalogue of features with implementation status.
 
@@ -27,4 +29,4 @@ Obsidian vault for the `first-ddd-project-expense-management` solution: a **pers
 - This vault is folder-organised (`Domain/`, `Architecture/`, `Setup/`); notes link with `[[wikilinks]]`.
 - Terms written in `CamelCase code font` map directly to types in the codebase.
 
-_Last updated: 2026-12-25._
+_Last updated: 2026-12-28._

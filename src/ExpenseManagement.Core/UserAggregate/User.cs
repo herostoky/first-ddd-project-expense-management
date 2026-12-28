@@ -1,4 +1,6 @@
-﻿namespace ExpenseManagement.Core.UserAggregate;
+﻿using ExpenseManagement.Core.ValueObjects;
+
+namespace ExpenseManagement.Core.UserAggregate;
 
 public class User : IAggregateRoot
 {
@@ -18,7 +20,7 @@ public class User : IAggregateRoot
     _id = id ?? Guid.NewGuid();
   }
 
-  public void CreateWallet(Wallet? wallet)
+  public void CreateWallet(Wallet wallet)
   {
     if (_wallets.Count == MaxWalletNumber)
     {
@@ -26,24 +28,23 @@ public class User : IAggregateRoot
           $"user.must.have.only.{MaxWalletNumber}.max");
     }
 
-    if (wallet is not null
-        && _wallets.Any(w => w.Id.Equals(wallet.Id)))
+    if (_wallets.Any(w => w.Id.Equals(wallet.Id)))
     {
       throw new InvalidOperationException("user.wallet.already.exits");
     }
-    wallet ??= Wallet.CreateWallet(id: null);
+
     _wallets.Add(wallet);
   }
 
-  public void LogExpense(decimal amount, Guid walletId)
+  public void LogExpense(Money amount, Guid walletId, Guid expenseTypeId)
   {
     var expense = Expense.CreateExpense(
         id: null,
         userId: _id,
-        amount: amount,
-        walletId: walletId);
+        walletId: walletId,
+        expenseTypeId: expenseTypeId,
+        amount: amount);
 
-    // Log expense here
     _expenseIds.Add(expense.Id);
   }
 }

@@ -1,4 +1,5 @@
 using ExpenseManagement.Core.UserAggregate;
+using ExpenseManagement.Core.ValueObjects;
 using ExpenseManagement.UnitTests.Core.UserAggregate.TestUtils.Users;
 using ExpenseManagement.UnitTests.Core.UserAggregate.TestUtils.Wallets;
 
@@ -6,57 +7,40 @@ namespace ExpenseManagement.UnitTests.Core.UserAggregate;
 
 public class ExpenseTests
 {
+    // The 2 decimal places rule lives on Money (see MoneyTests). This covers the
+    // expense-specific rules: amount greater than zero, and a required expense type.
     [Fact]
     public void LogExpense_WhenAmountIsNegativeOrZero_ShouldFail()
     {
         // Arrange
-        // Create a wallet
         var wallet = WalletFactory.CreateWallet(id: null);
-        // Create a user
         var user = UserFactory.CreateUser(id: null, wallets: [wallet]);
-        
+
         // Act
-        // Log expense : zero amount
-        Action logExpenseZeroAmountAction = () => 
-            user.LogExpense(amount: 0, walletId: wallet.Id);
-        // Log expense : negative amount
-        Action logExpenseNegativeAmountAction = () => 
-            user.LogExpense(amount: -1, walletId: wallet.Id);
-        
+        Action logExpenseZeroAmountAction = () =>
+            user.LogExpense(amount: Money.Create(0m), walletId: wallet.Id, expenseTypeId: Guid.NewGuid());
+        Action logExpenseNegativeAmountAction = () =>
+            user.LogExpense(amount: Money.Create(-1m), walletId: wallet.Id, expenseTypeId: Guid.NewGuid());
+
         // Assert
         logExpenseZeroAmountAction.Should()
-            .Throw<ArgumentOutOfRangeException>(
-                because: "amount.must.be.greater.than.zero");
+            .Throw<ArgumentOutOfRangeException>(because: "amount.must.be.greater.than.zero");
         logExpenseNegativeAmountAction.Should()
-            .Throw<ArgumentOutOfRangeException>(
-                because: "amount.must.be.greater.than.zero");
+            .Throw<ArgumentOutOfRangeException>(because: "amount.must.be.greater.than.zero");
     }
-    
+
     [Fact]
-    public void LogExpense_WhenAmountHasMoreThanAllowedDecimal_ShouldFail()
+    public void LogExpense_WhenExpenseTypeIsMissing_ShouldFail()
     {
         // Arrange
-        // Create a wallet
         var wallet = WalletFactory.CreateWallet(id: null);
-        // Create a user
         var user = UserFactory.CreateUser(id: null, wallets: [wallet]);
-        
+
         // Act
-        // Log expense : invalid amount
-        Action logExpenseInvalidAmountAction = () => 
-            user.LogExpense(amount: 2.3334m, walletId: wallet.Id);
-        // Log expense : invalid amount
-        Action logExpenseInvalidAmountAction2 = () => 
-            user.LogExpense(amount: 56100.023m, walletId: wallet.Id);
-        
+        Action act = () =>
+            user.LogExpense(amount: Money.Create(10m), walletId: wallet.Id, expenseTypeId: Guid.Empty);
+
         // Assert
-        logExpenseInvalidAmountAction.Should()
-            .Throw<ArgumentException>(
-                because:
-                $"amount.must.have.only.{Expense.AmountDecimalPrecision}.decimals");
-        logExpenseInvalidAmountAction2.Should()
-            .Throw<ArgumentException>(
-                because:
-                $"amount.must.have.only.{Expense.AmountDecimalPrecision}.decimals");
+        act.Should().Throw<ArgumentException>();
     }
 }

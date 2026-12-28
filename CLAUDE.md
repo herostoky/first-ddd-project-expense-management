@@ -7,7 +7,12 @@ Docs vault: [expense-manager-docs/](expense-manager-docs/Home.md).
 
 - **Never commit or push.** The user validates, commits, and pushes. You may suggest a commit message, nothing more.
 - **No em dashes or en dashes** anywhere (docs, comments, commits, changelog). Use commas, colons, parentheses, or two sentences.
-- **Keep docs current in the same change:** feature or status moves to [Core Functionalities](expense-manager-docs/Domain/Core%20Functionalities.md); rules to [Domain Invariants](expense-manager-docs/Domain/Domain%20Invariants.md); terms to [Ubiquitous Language](expense-manager-docs/Domain/Ubiquitous%20Language.md); structure or decisions to [Project Structure](expense-manager-docs/Architecture/Project%20Structure.md) and [Decisions](expense-manager-docs/Architecture/Decisions.md).
+- **No emojis** anywhere (docs, comments, commits, changelog). Use plain text, e.g. status tags like (Done) / (Partial) / (Planned).
+- **Keep docs current in the same change:**
+  feature or status moves to [Core Functionalities](expense-manager-docs/Domain/Core%20Functionalities.md);
+  rules to [Domain Invariants](expense-manager-docs/Domain/Domain%20Invariants.md);
+  terms to [Ubiquitous Language](expense-manager-docs/Domain/Ubiquitous%20Language.md);
+  structure or decisions to [Project Structure](expense-manager-docs/Architecture/Project%20Structure.md) and [Decisions](expense-manager-docs/Architecture/Decisions.md).
 - **Keep [CHANGELOG.md](CHANGELOG.md)** updated under `[Unreleased]` (Keep a Changelog format).
 - **Build must stay at 0 warnings, 0 errors** (`TreatWarningsAsErrors`), tests green. Target `net10.0`, packages in `Directory.Packages.props`.
 

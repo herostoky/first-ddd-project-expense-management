@@ -1,48 +1,48 @@
-﻿namespace ExpenseManagement.Core.UserAggregate;
+using ExpenseManagement.Core.ValueObjects;
+
+namespace ExpenseManagement.Core.UserAggregate;
 
 public class Expense
 {
-    public Guid Id;
-    private Guid _userId;
-    private Guid _walletId;
-    private decimal _amount;
+    public Guid Id { get; }
+    private readonly Guid _userId;
+    private readonly Guid _walletId;
+    private readonly Guid _expenseTypeId;
+    private readonly Money _amount;
 
-    public const int AmountDecimalPrecision = 2;
+    private Expense(Guid id, Guid userId, Guid walletId, Guid expenseTypeId, Money amount)
+    {
+        Id = id;
+        _userId = userId;
+        _walletId = walletId;
+        _expenseTypeId = expenseTypeId;
+        _amount = amount;
+    }
 
-
-    // private readonly DateTime _date;
-    // private readonly string _description;
     public static Expense CreateExpense(
         Guid? id,
         Guid userId,
         Guid walletId,
-        decimal amount)
+        Guid expenseTypeId,
+        Money amount)
     {
-        if (amount <= 0)
+        // An expense must be categorised. Money already guarantees the 2 decimal places;
+        // the "greater than zero" rule is specific to an expense, so it stays here.
+        Guard.Against.Default(expenseTypeId);
+
+        if (amount.Value <= 0)
         {
             throw new ArgumentOutOfRangeException(
                 nameof(amount),
-                amount,
+                amount.Value,
                 "amount.must.be.greater.than.zero");
         }
 
-        if (Math.Abs(amount - Math.Round(amount, AmountDecimalPrecision)) > 0)
-        {
-            throw new ArgumentException(
-                $"amount.must.have.only.{AmountDecimalPrecision}.decimals");
-        }
-
-        return new Expense
-        {
-            Id = id ?? Guid.NewGuid(),
-            _userId = userId,
-            _walletId = walletId,
-            _amount = amount
-        };
+        return new Expense(id ?? Guid.NewGuid(), userId, walletId, expenseTypeId, amount);
     }
 
     public override string ToString()
     {
-        return $"{Id}: {_amount} (User: {_userId}, Wallet: {_walletId})";
+        return $"{Id}: {_amount} (User: {_userId}, Wallet: {_walletId}, Type: {_expenseTypeId})";
     }
 }

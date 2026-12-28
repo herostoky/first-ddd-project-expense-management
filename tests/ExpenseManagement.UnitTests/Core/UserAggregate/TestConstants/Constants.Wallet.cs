@@ -1,10 +1,12 @@
-﻿namespace ExpenseManagement.UnitTests.Core.UserAggregate.TestConstants;
+namespace ExpenseManagement.UnitTests.Core.UserAggregate.TestConstants;
 
 public static partial class Constants
 {
     public static class Wallet
     {
         public static readonly Guid Id = Guid.NewGuid();
-        public static readonly ExpenseManagement.Core.UserAggregate.Wallet DefaultWallet = new(Id);
+        public const string Name = "Card";
+        public static readonly ExpenseManagement.Core.UserAggregate.Wallet DefaultWallet =
+            ExpenseManagement.Core.UserAggregate.Wallet.CreateWallet(Id, Name);
     }
 }

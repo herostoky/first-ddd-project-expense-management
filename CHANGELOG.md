@@ -6,9 +6,19 @@ and this project aims to follow [Semantic Versioning](https://semver.org/spec/v2
 
 ## [Unreleased]
 
+### Added
+
+- `Money` and `Currency` value objects in `Core` (foundation for amounts; single currency for now).
+- `ExpenseType` and `IncomeType` aggregates in `Core`, each with its default names (Food/Shopping/Other, Salary/Other).
+- `Transfer` aggregate in `Core` (wallet-to-wallet move with an optional fee).
+- `Loan` + `Repayment` aggregate in `Core` (borrowed or lent, repaid over time; outstanding and settled computed).
+
 ### Changed
 
-- `Expense` amount is now `decimal` (was `double`), matching `Income` and the amount-precision invariant.
+- `Expense` amount is now a `Money` value object (was a `double`); the 2 decimal places rule lives in `Money`, and `Expense` keeps the "greater than zero" rule.
+- `Income` amount is now a `Money` value object (was a `decimal`).
+- `Wallet` now carries a required `Name`; `User.CreateWallet` no longer auto-creates a nameless wallet.
+- `Expense` and `Income` now reference their type (`ExpenseTypeId` / `IncomeTypeId`), required to be non-empty.
 
 ## [0.1.0] - 2026-12-26
 
