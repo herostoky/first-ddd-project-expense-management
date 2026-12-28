@@ -72,24 +72,22 @@ classDiagram
         <<Aggregate Root>>
         +Guid Id
         +Guid UserId
-        +LoanDirection Direction
-        +Counterparty Counterparty
-        +Money Principal
         +Guid WalletId
+        +LoanDirection Direction
+        +string Contact
+        +Money Amount
         +DateOnly OpenedOn
-        +DateOnly? DueOn
-        +LoanStatus Status
     }
     class Repayment {
         <<Entity>>
         +Guid Id
         +Money Amount
-        +DateOnly On
+        +DateOnly Date
         +Guid WalletId
     }
     class Money {
         <<Value Object>>
-        +decimal Amount
+        +decimal Value
         +Currency Currency
     }
     class Currency {
@@ -100,19 +98,10 @@ classDiagram
         <<Value Object>>
         +string Value
     }
-    class Counterparty {
-        <<Value Object>>
-        +string Name
-    }
     class LoanDirection {
         <<enumeration>>
         Borrowed
         Lent
-    }
-    class LoanStatus {
-        <<enumeration>>
-        Outstanding
-        Settled
     }
 
     User "1" *-- "1..3" Wallet : owns
@@ -124,9 +113,8 @@ classDiagram
     Transfer *-- Money
     Loan *-- Money
     Loan *-- "0..*" Repayment
-    Loan *-- Counterparty
     Loan --> LoanDirection
-    Loan --> LoanStatus
+    Repayment *-- Money
 
     Expense ..> User : userId
     Expense ..> Wallet : walletId
@@ -151,17 +139,21 @@ classDiagram
 - Income into the wallet: `+`
 - Expense from the wallet: `-`
 - Transfer: `-(amount + fee)` on the source wallet, `+amount` on the destination
-- Loan `Borrowed` into the wallet: `+principal`; its repayments: `-`
-- Loan `Lent` from the wallet: `-principal`; its repayments: `+`
+- Loan `Borrowed`: `+amount` into the wallet when opened; each `Repayment`: `-` from its wallet
+- Loan `Lent`: `-amount` from the wallet when opened; each `Repayment`: `+` into its wallet
+
+## Computed, not stored
+
+- **Loan outstanding** = `Amount - sum(repayments)`; the loan is **settled** when it reaches zero. No stored status field.
+- **Balance** (above) is a projection.
 
 ## Invariants worth noting
 
 - **Transfer:** `FromWalletId != ToWalletId`, amount `> 0`, fee `>= 0` (absent means no fee), both wallets belong to the same user.
-- **Loan:** principal `> 0`, each repayment `> 0`, `sum(repayments) <= principal` (no interest in v1), `Status` becomes `Settled` when `principal - sum(repayments) == 0`.
+- **Loan:** amount `> 0`, each `Repayment` amount `> 0`, `sum(repayments) <= amount` (no interest in v1).
 
 ## Deferred decisions
 
 - **Transfer fee in dashboards:** the fee stays inside `Transfer` (single source of truth for `Balance`).
-  Reporting can surface it as a derived "Fees" spending line; it never becomes a separate `Expense` (that would double-count).
-- **`Counterparty` naming:** placeholder term for "who the loan is with". Candidates: `Counterparty`, `Party`, `With`. v1 is just a name string.
+  Reporting can surface it as a derived "Fees" line; it never becomes a separate `Expense` (double-counting).
 - **Loan interest:** out of scope for v1.
