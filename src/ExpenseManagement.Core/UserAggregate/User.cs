@@ -1,4 +1,6 @@
-﻿namespace ExpenseManagement.Core.UserAggregate;
+﻿using ExpenseManagement.Core.ValueObjects;
+
+namespace ExpenseManagement.Core.UserAggregate;
 
 public class User : IAggregateRoot
 {
@@ -35,7 +37,7 @@ public class User : IAggregateRoot
     _wallets.Add(wallet);
   }
 
-  public void LogExpense(decimal amount, Guid walletId)
+  public void LogExpense(Money amount, Guid walletId)
   {
     var expense = Expense.CreateExpense(
         id: null,
