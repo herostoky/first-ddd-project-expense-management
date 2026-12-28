@@ -19,18 +19,18 @@ public class WalletTests
         var user = UserFactory.CreateUser(
             id: null,
             wallets: [wallet1, wallet2, wallet3]);
-        
+
         // Act
         // Add wallet
-        Action addMoreWalletAction = () => 
+        Action addMoreWalletAction = () =>
             user.CreateWallet(walletExceeded);
-        
+
         // Assert
         addMoreWalletAction.Should()
             .Throw<InvalidOperationException>(
                 because: $"user.must.have.only.{User.MaxWalletNumber}.max");
     }
-    
+
     [Fact]
     public void CreateWallet_AddingExistingWallet_ShouldFail()
     {
@@ -44,16 +44,32 @@ public class WalletTests
         var user = UserFactory.CreateUser(
             id: null,
             wallets: [wallet1, wallet2]);
-        
+
         // Act
         // Add wallet
         user.CreateWallet(wallet3);
-        Action addSameWalletAction = () => 
+        Action addSameWalletAction = () =>
             user.CreateWallet(sameWallet);
-        
+
         // Assert
         addSameWalletAction.Should()
             .Throw<InvalidOperationException>(
                 because: "user.wallet.already.exits");
+    }
+
+    [Fact]
+    public void CreateWallet_WithBlankName_ShouldFail()
+    {
+        Action act = () => Wallet.CreateWallet(id: null, name: " ");
+
+        act.Should().Throw<ArgumentException>();
+    }
+
+    [Fact]
+    public void CreateWallet_SetsTheName()
+    {
+        var wallet = Wallet.CreateWallet(id: null, name: "Card");
+
+        wallet.Name.Should().Be("Card");
     }
 }

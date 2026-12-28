@@ -7,7 +7,7 @@ Catalogue of the expense manager's features, each tagged by implementation statu
 ## Wallets
 
 - ✅ **Create a wallet**: a `User` can add a wallet, capped at 3, rejecting duplicates. _Domain only_ (`User.CreateWallet`); not persisted or exposed via API.
-- ⛔ **Name a wallet / default wallets (`Card`, `Cash`)** `Wallet` currently has only an `Id`; no name field or defaults yet.
+- 🟡 **Name a wallet** `Wallet` now has a required `Name`. Default wallets (`Card`, `Cash`) are not seeded yet.
 
 ## Expenses
 
@@ -23,11 +23,13 @@ Catalogue of the expense manager's features, each tagged by implementation statu
 ## Users & authentication
 
 - 🟡 **Sign up**: `POST /api/User/signup` exists but is a stub (`Ok()` after a delay); no user is created.
-- 🟡 **Sign in**: `POST /api/User/signin` → `UserSignInCommand` → handler looks the user up by email and then throws `NotImplementedException`. Also, `User` is **not EF-mapped**, so the lookup cannot succeed. Non-functional.
+- 🟡 **Sign in**: `POST /api/User/signin` → `UserSignInCommand` → handler looks the user up by email and then throws `NotImplementedException`. Also, `User` is **not EF-mapped**,
+  so the lookup cannot succeed. Non-functional.
 
 ## Cross-cutting status
 
-- ⛔ **Persistence of the expense domain**: only the deprecated `Contributor` aggregate is EF-mapped. `User`, `Wallet`, `Expense`, `Income` have **no `DbSet` or EF configuration**, so nothing in the real domain is saved. This is the single biggest gap.
+- ⛔ **Persistence of the expense domain**: only the deprecated `Contributor` aggregate is EF-mapped. `User`, `Wallet`, `Expense`, `Income` have **no `DbSet` or EF configuration**,
+  so nothing in the real domain is saved. This is the single biggest gap.
 - ✅ **Reference CRUD pattern**: a full, working end-to-end slice exists for the deprecated `Contributor` (aggregate → use cases → EF repo → tests) to mirror when building the real features. See [[Decisions]].
 
 ## Documented follow-ups (not done in the cleanup pass)

@@ -20,7 +20,7 @@ public class User : IAggregateRoot
     _id = id ?? Guid.NewGuid();
   }
 
-  public void CreateWallet(Wallet? wallet)
+  public void CreateWallet(Wallet wallet)
   {
     if (_wallets.Count == MaxWalletNumber)
     {
@@ -28,12 +28,11 @@ public class User : IAggregateRoot
           $"user.must.have.only.{MaxWalletNumber}.max");
     }
 
-    if (wallet is not null
-        && _wallets.Any(w => w.Id.Equals(wallet.Id)))
+    if (_wallets.Any(w => w.Id.Equals(wallet.Id)))
     {
       throw new InvalidOperationException("user.wallet.already.exits");
     }
-    wallet ??= Wallet.CreateWallet(id: null);
+
     _wallets.Add(wallet);
   }
 

@@ -1,16 +1,19 @@
-﻿namespace ExpenseManagement.Core.UserAggregate;
+namespace ExpenseManagement.Core.UserAggregate;
 
 public class Wallet
 {
-    public readonly Guid Id;
-    // private readonly string _name;
-    public Wallet(Guid? id)
+    public Guid Id { get; }
+    public string Name { get; }
+
+    private Wallet(Guid id, string name)
     {
-        Id = id ?? Guid.NewGuid();
+        Id = id;
+        Name = name;
     }
 
-    public static Wallet CreateWallet(Guid? id)
+    public static Wallet CreateWallet(Guid? id, string name)
     {
-        return new Wallet(id);
+        Guard.Against.NullOrWhiteSpace(name);
+        return new Wallet(id ?? Guid.NewGuid(), name);
     }
 }
