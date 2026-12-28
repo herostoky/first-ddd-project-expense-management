@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Domain/Ubiquitous Language.md",
+                "file": "Domain/Domain Model.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Ubiquitous Language"
+              "title": "Domain Model"
             }
           }
         ]
@@ -190,10 +190,12 @@
   },
   "active": "28d437458d57dce8",
   "lastOpenFiles": [
+    "Home.md.tmp.41772.d4e0c1fef240",
+    "Domain/Ubiquitous Language.md",
+    "Domain/Domain Model.md",
     "Domain/Core Functionalities.md.tmp.41772.85334539a501",
     "Domain/Domain Invariants.md.tmp.41772.af7df8a7a347",
     "Setup/Scaffolding Commands.md",
-    "Domain/Ubiquitous Language.md",
     "Architecture/Decisions.md",
     "Architecture/Project Structure.md",
     "Domain/Core Functionalities.md",
