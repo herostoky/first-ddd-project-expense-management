@@ -1,45 +1,76 @@
 # Core Functionalities
 
-Catalogue of the expense manager's features, each tagged by implementation status and grounded in the code. See [[Ubiquitous Language]] and [[Domain Invariants]].
+Feature catalogue for the expense manager, grounded in the [[Domain Model]] and [[Ubiquitous Language]].
+Intended as the basis for **UI mockups**: the UI can be designed for the whole set; the status tag
+only shows how far each feature is in the back end today.
 
-**Legend:** ✅ Implemented · 🟡 WIP / partial · ⛔ Planned (not started)
+**Status:** ✅ modelled in the domain · 🟡 partial · ⛔ planned (not modelled yet)
+
+> [!info] Everything is per-user
+> A signed-in user only ever sees and touches their own wallets, entries, transfers and loans.
+> All screens are behind sign-in.
+
+## Account and access
+
+- 🟡 **Sign up** with email and password. _Stub endpoint exists; no user created yet._
+- 🟡 **Sign in** (email and password). _Endpoint exists; handler incomplete._
+- ⛔ **Sign out.**
+- ⛔ **On first sign-up, seed the defaults**: wallets `Card`, `Cash`; expense types `Food`, `Shopping`, `Other`; income types `Salary`, `Other`.
 
 ## Wallets
 
-- ✅ **Create a wallet**: a `User` can add a wallet, capped at 3, rejecting duplicates. _Domain only_ (`User.CreateWallet`); not persisted or exposed via API.
-- 🟡 **Name a wallet** `Wallet` now has a required `Name`. Default wallets (`Card`, `Cash`) are not seeded yet.
+- ⛔ **See all wallets with their balance** (a wallet balance may be negative). _Balance is a derived read model._
+- ✅ **Add a wallet** (name required; at most **3** per user). _Domain: `User.CreateWallet`._
+- ⛔ **Rename a wallet.**
+- ⛔ **Remove a wallet.**
+
+## Expense types and income types
+
+- ⛔ **See my expense types / income types.**
+- ✅ **Add an expense type / income type** (a name). _Domain: `ExpenseType` / `IncomeType`._
+- ⛔ **Rename a type.**
+- ⛔ **Remove or archive a type** (archive preferred, so existing entries keep their type).
 
 ## Expenses
 
-- ✅ **Log an expense**: creates a validated `Expense` (amount > 0, 2 decimals) against a wallet. _Domain only_ (`User.LogExpense` → `Expense.CreateExpense`).
-- ⛔ **Expense date / description**: `Expense` has no date or description yet (the fields are commented out).
-- 🟡 **Expense Types (`Food`, `Shopping`, `Other`)**: `ExpenseType` aggregate exists with default names; not persisted or seeded yet.
+- ✅ **Log an expense**: amount, wallet, expense type. _Domain: `User.LogExpense`; amount must be > 0, 2 decimals._
+- ⛔ **Date and note on an expense** (not modelled yet; `Expense` currently has amount, wallet and type only).
+- ⛔ **See my expenses** (history; filter by wallet, type, period).
+- ⛔ **Edit or delete an expense.**
 
 ## Income
 
-- 🟡 **Log income**: an `Income` value object exists (amount, date, description) but there is **no `User.LogIncome`** method wiring it to the aggregate.
-- 🟡 **Income Types (`Salary`, `Other`)**: `IncomeType` aggregate exists with default names; not persisted or seeded yet.
+- 🟡 **Log income**: amount, wallet, income type, date, description. _`Income` type exists; no `User.LogIncome` wiring yet._
+- ⛔ **See my income** (history; filter by wallet, type, period).
+- ⛔ **Edit or delete an income.**
 
-## Transfers and loans
+## Transfers
 
-- 🟡 **Transfer between wallets** (optional fee): `Transfer` aggregate exists (domain only); not persisted or exposed.
-- 🟡 **Loan** (`Borrowed` / `Lent`) with repayments: `Loan` + `Repayment` aggregate exists, outstanding and settled computed (domain only); not persisted or exposed.
+- ✅ **Make a transfer** between two wallets: amount, optional fee, date. _Domain: `Transfer`; wallets must differ._
+- ⛔ **See my transfers** (history).
+- ⛔ **Edit or delete a transfer.**
 
-## Users & authentication
+## Loans
 
-- 🟡 **Sign up**: `POST /api/User/signup` exists but is a stub (`Ok()` after a delay); no user is created.
-- 🟡 **Sign in**: `POST /api/User/signin` → `UserSignInCommand` → handler looks the user up by email and then throws `NotImplementedException`. Also, `User` is **not EF-mapped**,
-  so the lookup cannot succeed. Non-functional.
+- ✅ **Open a loan**: direction (`Borrowed` or `Lent`), contact, amount, wallet, date. _Domain: `Loan.Open`._
+- ✅ **Record a repayment** against a loan: amount, date, wallet (cannot exceed what is still owed). _Domain: `Loan.AddRepayment`._
+- ✅ **See a loan's state**: amount, outstanding, settled or not, and its repayment history. _Domain: computed `Outstanding` / `IsSettled`._
+- ⛔ **See my loans** (list; filter by open or settled, by direction).
+- ⛔ **Edit or delete a loan.**
 
-## Cross-cutting status
+## Overview and reporting
 
-- ⛔ **Persistence of the expense domain**: only the deprecated `Contributor` aggregate is EF-mapped. `User`, `Wallet`, `Expense`, `Income` have **no `DbSet` or EF configuration**,
-  so nothing in the real domain is saved. This is the single biggest gap.
-- ✅ **Reference CRUD pattern**: a full, working end-to-end slice exists for the deprecated `Contributor` (aggregate → use cases → EF repo → tests) to mirror when building the real features. See [[Decisions]].
+- ⛔ **Dashboard**: balance per wallet and overall.
+- ⛔ **Spending by expense type** and **income by income type**, over a chosen period.
+- ⛔ **Fees total** (derived from transfer fees; a transfer fee is not a separate expense, see [[Domain Model]]).
 
-## Documented follow-ups (not done in the cleanup pass)
+## Settings
 
-1. Map `User` (and owned `Wallet`/`Expense`/`Income`) in `AppDbContext` so sign-in and logging can actually persist.
-2. Give `Wallet` a name and seed the default wallets, expense types and income types.
-3. Implement `User.LogIncome` and complete the sign-up / sign-in handlers.
-4. Add real HTTP endpoints + functional tests for wallet/expense/income once persisted.
+- ⛔ **Currency**: one currency for now (`MUR`); the model already carries currency so more can be added later.
+
+## Back-end status (for the team, not the UI)
+
+- **Domain is fully modelled**: `User`, `Wallet`, `Expense`, `Income`, `ExpenseType`, `IncomeType`, `Transfer`, `Loan` + `Repayment`, with the `Money` / `Currency` value objects. All unit-tested.
+- **Persistence is added per feature as we build it.** Today only the deprecated `Contributor` reference is EF-mapped;
+  the expense domain is not saved yet, and there are no HTTP endpoints for it beyond the sign-up / sign-in stubs.
+- **Derived views** (wallet `Balance`, loan `Outstanding`, histories, reporting) are read models to be built alongside their screens.

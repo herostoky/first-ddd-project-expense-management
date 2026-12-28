@@ -22,7 +22,7 @@ reconciled with the actual code and the **personal-finance** scope (see [[Decisi
 | **Fee**          | An optional charge taken on a `Transfer`.                                                                | _planned_                                  |
 | **Money**        | A monetary value: an amount in a `Currency`.                                                             | `ValueObjects/Money`                       |
 | **Currency**     | The unit a `Money` is in. Single currency for now, modelled so more can be added later.                  | `ValueObjects/Currency`                    |
-| **Amount**       | The numeric part of a `Money`: a `decimal`, greater than zero for entries, at most **2** decimal places. | `Expense.AmountDecimalPrecision = 2`       |
+| **Amount**       | The numeric part of a `Money`: a `decimal`, greater than zero for entries, at most **2** decimal places. | `Money.MaxDecimalPlaces = 2`               |
 | **Balance**      | A wallet's net position across all its movements. Derived, may be negative.                              | _read model_                               |
 | **Expense Type** | The category of an expense (e.g. Food, Shopping, Other).                                                 | `ExpenseTypeAggregate/ExpenseType`         |
 | **Income Type**  | The category of an income (e.g. Salary, Other).                                                          | `IncomeTypeAggregate/IncomeType`           |
@@ -34,7 +34,7 @@ reconciled with the actual code and the **personal-finance** scope (see [[Decisi
 - **Expense Types:** `Food`, `Shopping`, `Other`.
 - **Income Types:** `Salary`, `Other`.
 
-These defaults are specified in the language but **not yet modelled** (`Wallet` has no name, and types do not exist yet), see [[Core Functionalities]].
+These are the intended per-user defaults, seeded on sign-up (planned). `Wallet` now has a name and the `ExpenseType` / `IncomeType` aggregates exist; the seeding itself is not wired yet. See [[Core Functionalities]].
 
 ## Variants & synonyms
 
