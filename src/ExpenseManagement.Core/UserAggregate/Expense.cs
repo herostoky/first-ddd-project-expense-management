@@ -5,8 +5,8 @@ public class Expense
     public Guid Id;
     private Guid _userId;
     private Guid _walletId;
-    private double _amount;
-    
+    private decimal _amount;
+
     public const int AmountDecimalPrecision = 2;
 
 
@@ -16,7 +16,7 @@ public class Expense
         Guid? id,
         Guid userId,
         Guid walletId,
-        double amount)
+        decimal amount)
     {
         if (amount <= 0)
         {
@@ -25,13 +25,13 @@ public class Expense
                 amount,
                 "amount.must.be.greater.than.zero");
         }
-        
+
         if (Math.Abs(amount - Math.Round(amount, AmountDecimalPrecision)) > 0)
         {
             throw new ArgumentException(
                 $"amount.must.have.only.{AmountDecimalPrecision}.decimals");
         }
-        
+
         return new Expense
         {
             Id = id ?? Guid.NewGuid(),
@@ -43,6 +43,6 @@ public class Expense
 
     public override string ToString()
     {
-      return $"{Id}: {_amount} (User: {_userId}, Wallet: {_walletId})";
+        return $"{Id}: {_amount} (User: {_userId}, Wallet: {_walletId})";
     }
 }

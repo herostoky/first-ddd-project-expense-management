@@ -44,10 +44,10 @@ public class ExpenseTests
         // Act
         // Log expense : invalid amount
         Action logExpenseInvalidAmountAction = () => 
-            user.LogExpense(amount: 2.3334, walletId: wallet.Id);
+            user.LogExpense(amount: 2.3334m, walletId: wallet.Id);
         // Log expense : invalid amount
         Action logExpenseInvalidAmountAction2 = () => 
-            user.LogExpense(amount: 56100.023, walletId: wallet.Id);
+            user.LogExpense(amount: 56100.023m, walletId: wallet.Id);
         
         // Assert
         logExpenseInvalidAmountAction.Should()

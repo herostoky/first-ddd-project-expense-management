@@ -6,3 +6,8 @@
 
 # Visual studio
 .vs/
+
+# Local SQLite databases and rolling log files
+*.sqlite
+*.db
+log*.txt

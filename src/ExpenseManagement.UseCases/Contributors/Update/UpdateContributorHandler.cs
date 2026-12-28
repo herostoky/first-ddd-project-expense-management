@@ -2,8 +2,10 @@
 
 namespace ExpenseManagement.UseCases.Contributors.Update;
 
+// DEPRECATED - reference-only template scaffolding (see the Contributor aggregate).
+[Obsolete("Reference-only template scaffolding; not part of the expense domain. Do not build on it.")]
 public class UpdateContributorHandler(IRepository<Contributor> _repository)
-  : ICommandHandler<UpdateContributorCommand, Result<ContributorDTO>>
+  : MediatR.IRequestHandler<UpdateContributorCommand, Result<ContributorDTO>>
 {
   public async Task<Result<ContributorDTO>> Handle(UpdateContributorCommand request, CancellationToken cancellationToken)
   {

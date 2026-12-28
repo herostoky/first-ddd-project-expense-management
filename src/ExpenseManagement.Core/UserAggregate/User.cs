@@ -35,7 +35,7 @@ public class User : IAggregateRoot
     _wallets.Add(wallet);
   }
 
-  public void LogExpense(double amount, Guid walletId)
+  public void LogExpense(decimal amount, Guid walletId)
   {
     var expense = Expense.CreateExpense(
         id: null,

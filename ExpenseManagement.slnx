@@ -1,0 +1,30 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/ExpenseManagement.Api/ExpenseManagement.Api.csproj" />
+    <Project Path="src/ExpenseManagement.AspireHost/ExpenseManagement.AspireHost.csproj" />
+    <Project Path="src/ExpenseManagement.Contracts/ExpenseManagement.Contracts.csproj" />
+    <Project Path="src/ExpenseManagement.Core/ExpenseManagement.Core.csproj" />
+    <Project Path="src/ExpenseManagement.Infrastructure/ExpenseManagement.Infrastructure.csproj" />
+    <Project Path="src/ExpenseManagement.ServiceDefaults/ExpenseManagement.ServiceDefaults.csproj" />
+    <Project Path="src/ExpenseManagement.Shared/ExpenseManagement.Shared.csproj" />
+    <Project Path="src/ExpenseManagement.UseCases/ExpenseManagement.UseCases.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ExpenseManagement.AspireTests/ExpenseManagement.AspireTests.csproj" />
+    <Project Path="tests/ExpenseManagement.FunctionalTests/ExpenseManagement.FunctionalTests.csproj" />
+    <Project Path="tests/ExpenseManagement.IntegrationTests/ExpenseManagement.IntegrationTests.csproj">
+      <BuildDependency Project="src/ExpenseManagement.Infrastructure/ExpenseManagement.Infrastructure.csproj" />
+    </Project>
+    <Project Path="tests/ExpenseManagement.UnitTests/ExpenseManagement.UnitTests.csproj" />
+  </Folder>
+</Solution>

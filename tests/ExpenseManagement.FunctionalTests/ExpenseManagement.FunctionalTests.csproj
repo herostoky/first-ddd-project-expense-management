@@ -19,9 +19,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\ExpenseManagement.Api\ExpenseManagement.Api.csproj" />
     <ProjectReference Include="..\..\src\ExpenseManagement.Infrastructure\ExpenseManagement.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\ExpenseManagement.UseCases\ExpenseManagement.UseCases.csproj" />
-    <ProjectReference Include="..\..\src\ExpenseManagement.Web\ExpenseManagement.Web.csproj" />
   </ItemGroup>
 
 </Project>
